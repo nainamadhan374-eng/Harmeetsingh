@@ -239,20 +239,31 @@ const CONFIG = {
   });
   document.getElementById('moments').textContent = 'For ' + CONFIG.moments.join(' · ');
   const clips = (CONFIG.heroVideos || []).filter(Boolean);
-  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const hero = document.getElementById('hero'), canvas = document.getElementById('pour');
-    const mk = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
-      v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
-      v.style.cssText = 'opacity:0;transition:opacity 1.2s ease;filter:saturate(1.05) contrast(1.05)'; canvas.after(v); return v; };
-    const A = [mk(), mk()]; let cur = 0, i = 0;
+  if (clips.length) {
+    const canvas = document.getElementById('pour');
+    const mk = () => {
+      const v = document.createElement('video');
+      ['muted','playsinline','webkit-playsinline','autoplay'].forEach(k => v.setAttribute(k, ''));
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+      v.setAttribute('aria-hidden', 'true');
+      v.style.cssText = 'opacity:0;transition:opacity 1.2s ease';
+      canvas.after(v); return v;
+    };
+    const A = [mk(), mk()]; let cur = 0, i = 0, blocked = false;
+    function tryPlay(v){ const p = v.play(); if (p && p.catch) p.catch(() => { blocked = true; }); }
     function play(n){
       const v = A[cur], other = A[1 - cur];
-      v.src = clips[n % clips.length]; v.loop = clips.length === 1;
-      v.oncanplay = () => { v.oncanplay = null; v.play().catch(() => {}); v.style.opacity = 1; other.style.opacity = 0; };
+      v.loop = clips.length === 1;
+      v.onplaying = () => { v.style.opacity = 1; other.style.opacity = 0; setTimeout(() => { if (other !== v) other.pause(); }, 1300); };
       v.onended = () => { cur = 1 - cur; play(++i); };
-      v.onerror = () => { if (clips.length > 1) { cur = 1 - cur; play(++i); } };
+      v.onerror = () => { if (clips.length > 1 && i < clips.length * 2) { cur = 1 - cur; play(++i); } };
+      v.src = clips[n % clips.length]; v.load(); tryPlay(v);
     }
     play(0);
+    // iPhone Low Power Mode / Android data saver can block autoplay: start on the first touch or scroll
+    const kick = () => { if (A[cur].paused) tryPlay(A[cur]); };
+    ['touchstart','pointerdown','scroll','click'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
   }
 })();
 
