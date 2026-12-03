@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G·N·H Chocolates — Premium handmade chocolates</title>
+<meta name="description" content="G·N·H Chocolates. Premium handmade chocolates, gift boxes and custom orders. Order on WhatsApp.">
+<meta name="theme-color" content="#120A07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{
+  --night:#120A07;
+  --cocoa:#24140D;
+  --edge:#3B2418;
+  --cream:#F6EBDD;
+  --sand:#CDB8A3;
+  --gold:#D9B26F;
+  --gold-hi:#F3D79B;
+  --caramel:#C8894B;
+  --berry:#C2455A;
+  --pista:#9DB866;
+  --ink:#140B07;
+  --display:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --body:'Jost','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--night);color:var(--cream)}
+body{font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 40px;display:flex;flex-direction:column;gap:18px}
+.glass{background:rgba(36,20,13,.55);border:1px solid rgba(217,178,111,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:22px}
+
+.status{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:var(--sand)}
+.live{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pista);box-shadow:0 0 0 0 rgba(157,184,102,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(157,184,102,0)}100%{box-shadow:0 0 0 0 rgba(157,184,102,0)}}
+
+.hero{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:flex-end;padding:0;border-radius:28px;border:1px solid rgba(217,178,111,.35)}
+.hero canvas,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,7,0) 35%,rgba(18,10,7,.55) 62%,rgba(18,10,7,.95) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:26px 24px 28px;display:flex;flex-direction:column;gap:10px;width:100%}
+.kicker{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(64px,22vw,96px);line-height:.85;letter-spacing:2px;
+  background:linear-gradient(100deg,#B98A45 0%,#F3D79B 22%,#D9B26F 40%,#FFF1CF 50%,#D9B26F 60%,#A77A3A 100%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+h1 small{display:block;font-size:.36em;letter-spacing:9px;margin-top:10px;font-weight:600}
+.names{font-family:var(--display);font-style:italic;font-size:19px;color:var(--sand)}
+.tag{margin:0;font-family:var(--display);font-style:italic;font-size:23px;color:var(--cream)}
+.reveal{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.reveal.d2{animation-delay:.25s}.reveal.d3{animation-delay:.5s}.reveal.d4{animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}}
+
+.order{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 22px;border-radius:22px;color:var(--ink);
+  background:linear-gradient(120deg,#C99A55,#F3D79B 45%,#D9B26F);box-shadow:0 14px 40px -12px rgba(217,178,111,.55);position:relative;overflow:hidden}
+.order::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glint 4.5s ease-in-out infinite}
+@keyframes glint{0%,60%{left:-60%}100%{left:130%}}
+.order small{display:block;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;opacity:.8}
+.order strong{font-family:var(--display);font-weight:700;font-size:31px;line-height:1.05}
+.go{width:52px;height:52px;flex:none;border-radius:50%;background:var(--ink);color:var(--gold-hi);display:grid;place-items:center}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{display:flex;flex-direction:column;gap:6px;padding:18px;min-height:132px;transition:transform .2s;color:var(--cream)}
+.act svg{color:var(--gold)}
+.act b{font-family:var(--display);font-weight:600;font-size:24px;line-height:1}
+.act span{font-size:13px;color:var(--sand);word-break:break-word}
+.act.wide{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;min-height:auto;background:rgba(217,178,111,.12)}
+
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h2{margin:0;font-family:var(--display);font-weight:600;font-size:34px;line-height:1}
+h2 em{color:var(--gold)}
+.sec-h span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sand)}
+
+.collection{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}.collection::-webkit-scrollbar{display:none}
+.piece{flex:0 0 46%;scroll-snap-align:start;padding:12px;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.piece.in{opacity:1;transform:none}
+.piece canvas{width:100%;height:80px;display:block;border-radius:14px}
+.piece b{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.05}
+.piece span{font-size:12.5px;color:var(--sand)}
+
+.story{display:flex;flex-direction:column;gap:0;padding:8px 20px}
+.step{display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(217,178,111,.15);opacity:0;transform:translateX(-18px);transition:opacity .8s,transform .8s}
+.step:last-child{border-bottom:0}
+.step.in{opacity:1;transform:none}
+.num{font-family:var(--display);font-size:40px;font-weight:700;color:var(--gold);width:44px;flex:none;line-height:1}
+.step b{font-family:var(--display);font-size:22px;font-weight:600;display:block;line-height:1.1}
+.step span{font-size:13.5px;color:var(--sand)}
+
+.moments{margin:0;font-size:13.5px;color:var(--sand);text-align:center}
+
+.follow{padding:24px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.follow p{margin:0;color:var(--sand)}
+.stars{color:var(--gold);display:flex;gap:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:16px;font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:1.6px;text-transform:uppercase;border:0;cursor:pointer}
+.btn.gold{background:linear-gradient(120deg,#C99A55,#F3D79B 50%,#D9B26F);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(217,178,111,.35)}
+
+.social{display:flex;justify-content:center;gap:14px}
+.social a{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;color:var(--gold)}
+footer{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;color:var(--sand);padding-top:6px}
+footer a{color:var(--gold)}
+
+.modal{position:fixed;inset:0;z-index:20;background:rgba(10,6,4,.72);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.sheet{position:relative;width:100%;max-width:460px;background:var(--cocoa);border:1px solid rgba(217,178,111,.3);border-radius:24px;padding:26px 22px 22px;display:flex;flex-direction:column;gap:14px;animation:rise .45s both}
+.sheet h3{margin:0;padding-right:52px;font-family:var(--display);font-weight:600;font-size:32px;line-height:1}
+.sheet h3 em{color:var(--gold)}
+.sheet p{margin:0;color:var(--sand)}
+.sheet .row{display:flex;flex-direction:column;gap:8px}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:var(--edge);border:0;color:var(--cream);cursor:pointer;display:grid;place-items:center}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.piece,.step{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap">
+  <div class="status">
+    <span class="live"><i class="dot" aria-hidden="true"></i>Taking orders</span>
+    <span data-cfg="area">London</span>
+  </div>
+
+  <section class="hero" id="hero">
+    <canvas id="pour" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <span class="kicker reveal">Premium handmade chocolates</span>
+      <h1 class="reveal d2">G·N·H<small>CHOCOLATES</small></h1>
+      <span class="names reveal d3">Gurvani · Naina · Harmeet</span>
+      <p class="tag reveal d4">Crafted with love, made to be shared.</p>
+    </div>
+  </section>
+
+  <a class="order" id="orderBtn" href="#" target="_blank" rel="noopener">
+    <div>
+      <small>Order on WhatsApp</small>
+      <strong>Order your chocolates</strong>
+    </div>
+    <span class="go" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V22H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span>
+  </a>
+
+  <div class="grid">
+    <a class="act glass tilt" id="callBtn" href="#">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      <b>Call</b><span><span data-cfg="person">Harmeet Singh</span><br><span data-cfg="phoneDisplay">+44 7860 598600</span></span>
+    </a>
+    <a class="act glass tilt" id="igBtn" href="#" target="_blank" rel="noopener">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      <b>Instagram</b><span id="igText">Follow us</span>
+    </a>
+    <a class="act glass tilt" id="giftBtn" href="#" target="_blank" rel="noopener">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12V22H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      <b>Gifts &amp; custom</b><span>Boxes, names, your flavours</span>
+    </a>
+    <a class="act glass tilt" href="contact.vcf" download="GNH-Chocolates.vcf">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      <b>Save contact</b><span>Add G·N·H to your phone</span>
+    </a>
+  </div>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <div class="sec-h"><h2>The <em>collection</em></h2><span>Made fresh</span></div>
+    <div class="collection" id="collection"></div>
+    <p class="moments" id="moments"></p>
+  </section>
+
+  <div class="social">
+    <a class="glass" id="igRound" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+    <a class="glass" id="waRound" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+    <a class="glass" id="telRound" href="#" aria-label="Call"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+
+  <footer>
+    <span>© 2026 G·N·H Chocolates</span>
+    <span>Smart card by <a href="https://nexauraconsultant.co.uk" target="_blank" rel="noopener">Nexaura Consultant</a></span>
+  </footer>
+</div>
+
+<div class="modal" id="followModal" hidden role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+  <div class="sheet">
+    <button class="x" id="fmClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h3 id="fmTitle">Before you go — <em>stay sweet</em></h3>
+    <p>Follow G·N·H for new flavours and festive boxes, or save our number for your next order.</p>
+    <div class="row">
+      <a class="btn gold review-link" href="#" target="_blank" rel="noopener">Follow on Instagram</a>
+      <a class="btn ghost" href="contact.vcf" download="GNH-Chocolates.vcf">Save contact</a>
+      <button class="btn ghost" id="fmLater">Maybe later</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= EDIT ONLY THIS BLOCK ================= */
+const CONFIG = {
+  name:        "G·N·H Chocolates",
+  person:      "Harmeet Singh",
+  phone:       "+447860598600",          // call number, international format
+  phoneDisplay:"+44 7860 598600",        // how it shows on the page
+  whatsapp:    "447860598600",           // digits only, no + or spaces
+  instagram:   "",                       // handle WITHOUT @, e.g. gnh.chocolates  (leave "" until the account exists)
+  area:        "London",
+  // Cinematic "making chocolate" clips, played one after another with a soft fade.
+  // Upload the MP4s next to index.html and list them here, e.g. ["melt.mp4","pour.mp4","mould.mp4","box.mp4"].
+  // Leave [] to show the animated chocolate pour instead.
+  heroVideos:  ["chop.mp4","melt.mp4","mould.mp4","pour.mp4","bar.mp4"],
+  collection: [
+    ["dark",   "Dark chocolate",   "Rich, deep and bold"],
+    ["milk",   "Milk chocolate",   "Creamy and smooth"],
+    ["white",  "White chocolate",  "Sweet vanilla notes"],
+    ["nuts",   "Nut & fruit bars", "Loaded with crunch"],
+    ["truffle","Truffles",         "Melt-in-the-mouth centres"],
+    ["box",    "Gift boxes",       "Ready to give"]
+  ],
+  moments: ["birthdays","weddings","Diwali","Eid","Christmas","corporate gifts"]
+};
+/* ======================================================== */
+
+(function fill(){
+  const msg = t => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(t);
+  const wa = msg("Hi Harmeet, I'd like to order from G·N·H Chocolates. What I'd like: ");
+  const ig = CONFIG.instagram ? 'https://instagram.com/' + CONFIG.instagram : msg("Hi Harmeet, what's the G·N·H Instagram?");
+  const set = (id, h) => { const e = document.getElementById(id); if (e) e.href = h; };
+  set('orderBtn', wa); set('waRound', wa);
+  set('callBtn', 'tel:' + CONFIG.phone); set('telRound', 'tel:' + CONFIG.phone);
+  set('igBtn', ig); set('igRound', ig);
+  set('giftBtn', msg("Hi Harmeet, I'd like a gift box / custom order from G·N·H. Occasion, date & what I'd like: "));
+  document.getElementById('igText').textContent = CONFIG.instagram ? '@' + CONFIG.instagram : 'Coming soon · ask us';
+  document.querySelectorAll('.review-link').forEach(a => { a.href = ig; if (!CONFIG.instagram) a.textContent = 'Message us on WhatsApp'; });
+  document.querySelectorAll('[data-cfg]').forEach(e => { const k = e.dataset.cfg; if (CONFIG[k]) e.textContent = CONFIG[k]; });
+  const col = document.getElementById('collection');
+  CONFIG.collection.forEach(([kind, title, note]) => {
+    const d = document.createElement('div'); d.className = 'piece glass';
+    const c = document.createElement('canvas'); c.dataset.kind = kind; c.setAttribute('aria-hidden', 'true');
+    const b = document.createElement('b'); b.textContent = title;
+    const s = document.createElement('span'); s.textContent = note;
+    d.append(c, b, s); col.appendChild(d);
+  });
+  document.getElementById('moments').textContent = 'For ' + CONFIG.moments.join(' · ');
+  const clips = (CONFIG.heroVideos || []).filter(Boolean);
+  if (clips.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = document.getElementById('hero'), canvas = document.getElementById('pour');
+    const mk = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
+      v.style.cssText = 'opacity:0;transition:opacity 1.2s ease;filter:saturate(1.05) contrast(1.05)'; canvas.after(v); return v; };
+    const A = [mk(), mk()]; let cur = 0, i = 0;
+    function play(n){
+      const v = A[cur], other = A[1 - cur];
+      v.src = clips[n % clips.length]; v.loop = clips.length === 1;
+      v.oncanplay = () => { v.oncanplay = null; v.play().catch(() => {}); v.style.opacity = 1; other.style.opacity = 0; };
+      v.onended = () => { cur = 1 - cur; play(++i); };
+      v.onerror = () => { if (clips.length > 1) { cur = 1 - cur; play(++i); } };
+    }
+    play(0);
+  }
+})();
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let LOOK = { x: 0, y: 0 };
+addEventListener('pointermove', e => { LOOK.x = e.clientX / innerWidth - .5; LOOK.y = e.clientY / innerHeight - .5; }, { passive: true });
+addEventListener('deviceorientation', e => { if (e.gamma != null) { LOOK.x = Math.max(-.5, Math.min(.5, e.gamma / 60)); LOOK.y = Math.max(-.5, Math.min(.5, (e.beta - 45) / 90)); } }, { passive: true });
+
+/* ---------- Follow popup when leaving ---------- */
+(function(){
+  const modal = document.getElementById('followModal');
+  let shown = false, leaving = false, viaBack = false;
+  const store = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} } };
+  if (store.get('gnh_fm') === 'done') shown = true;
+  function open(){ if (shown) return false; shown = true; store.set('gnh_fm','done'); modal.hidden = false; return true; }
+  function close(){ modal.hidden = true; }
+  function push(){ try { history.pushState({ g: Date.now() }, '', location.href); } catch(e){} }
+  push();
+  let gestured = false;
+  ['pointerdown','touchstart','keydown','scroll','wheel'].forEach(ev => addEventListener(ev, () => { if (gestured) return; gestured = true; if (!shown) push(); }, { passive: true }));
+  addEventListener('popstate', () => { if (leaving || shown) { leaving = true; history.back(); return; } if (open()) { viaBack = true; push(); } });
+  let exitReady = false, loadedAt = Date.now();
+  document.addEventListener('mousemove', e => { if (!exitReady && e.clientY > 40 && Date.now() - loadedAt > 3000) exitReady = true; }, { passive: true });
+  document.addEventListener('mouseout', e => { if (exitReady && !e.relatedTarget && e.clientY <= 5) open(); });
+  let wentAway = false;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') wentAway = true; else if (wentAway) open(); });
+  document.getElementById('fmClose').onclick = close;
+  document.getElementById('fmLater').onclick = () => { close(); leaving = true; if (viaBack) history.back(); };
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
+})();
+
+/* ---------- 3D tilt on tiles ---------- */
+(function(){
+  if (REDUCE) return;
+  document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(600px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(4px)`; });
+    el.addEventListener('pointerleave', () => el.style.transform = '');
+  });
+})();
+
+/* ---------- Scroll reveals ---------- */
+(function(){
+  const els = document.querySelectorAll('.piece');
+  if (!('IntersectionObserver' in window) || REDUCE) { els.forEach(e => e.classList.add('in')); return; }
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const i = [...en.target.parentNode.children].indexOf(en.target); en.target.style.transitionDelay = (i * 0.12) + 's'; en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: .2 });
+  els.forEach(e => io.observe(e));
+})();
+
+/* ---------- Page background: drifting gold flakes & cocoa dust in 3D ---------- */
+(function(){
+  const c = document.getElementById('dust'), g = c.getContext && c.getContext('2d'); if (!g) return;
+  let W, H; const N = 200;
+  function size(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0); }
+  size(); addEventListener('resize', size);
+  const pal = ['243,215,155','217,178,111','200,137,75','246,235,221','140,90,60'];
+  const P = Array.from({length: N}, () => ({ x: (Math.random()-.5)*2.4, y: (Math.random()-.5)*3, z: Math.random()*2+.2, c: pal[(Math.random()*pal.length)|0], t: Math.random()*7, s: Math.random(), r: Math.random()*6.3 }));
+  const B = Array.from({length: 12}, () => ({ x: Math.random(), y: Math.random(), r: 50 + Math.random()*130, c: pal[(Math.random()*3)|0], v: .015 + Math.random()*.03 }));
+  let ang = 0, sx = 0, sy = 0, last = performance.now();
+  function draw(now){
+    const dt = Math.min(50, now - last)/1000; last = now;
+    if (!REDUCE) ang += dt * .08;
+    sx += (LOOK.x - sx) * .04; sy += (LOOK.y - sy) * .04;
+    const scrollT = scrollY / Math.max(1, document.body.scrollHeight - H);
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#1C100A'); bg.addColorStop(.55, '#120A07'); bg.addColorStop(1, '#1A120B');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    B.forEach(b => {
+      if (!REDUCE) { b.y -= b.v * dt; if (b.y < -.2) { b.y = 1.2; b.x = Math.random(); } }
+      const x = b.x * W + sx * 40, y = b.y * H - scrollT * 80, gr = g.createRadialGradient(x, y, 0, x, y, b.r);
+      gr.addColorStop(0, `rgba(${b.c},.10)`); gr.addColorStop(1, `rgba(${b.c},0)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, b.r, 0, 7); g.fill();
+    });
+    const ca = Math.cos(ang + sx * .8), sa = Math.sin(ang + sx * .8), cb = Math.cos(sy * .6 + scrollT * .8), sb = Math.sin(sy * .6 + scrollT * .8);
+    const f = Math.min(W, H) * .9;
+    P.forEach(p => {
+      if (!REDUCE) { p.y += dt * .03 * (1 + p.s); if (p.y > 1.5) p.y = -1.5; p.r += dt * (.5 + p.s); }
+      let x = p.x * ca - (p.z - 1.2) * sa, z = p.x * sa + (p.z - 1.2) * ca + 1.2;
+      let y = p.y * cb - (z - 1.2) * sb; z = p.y * sb + (z - 1.2) * cb + 1.6;
+      if (z < .15) return;
+      const px = W/2 + x / z * f, py = H/2 + y / z * f, k = 1 / z;
+      const tw = REDUCE ? .6 : .35 + .65 * Math.max(0, Math.sin(now / 520 + p.t));
+      const r = Math.max(.5, k * (1.4 + p.s * 2));
+      g.save(); g.translate(px, py); g.rotate(p.r); g.scale(1, Math.abs(Math.cos(p.r)) * .7 + .3);
+      g.fillStyle = `rgba(${p.c},${Math.min(1, tw * k * .85)})`;
+      g.beginPath(); g.moveTo(-r, -r*.6); g.lineTo(r*.8, -r*.8); g.lineTo(r, r*.5); g.lineTo(-r*.7, r*.8); g.closePath(); g.fill();
+      g.restore();
+      if (tw > .94 && k > .6 && p.c === pal[0]) {
+        g.strokeStyle = `rgba(255,240,210,${(tw - .94) * 12 * k})`; g.lineWidth = .8;
+        g.beginPath(); g.moveTo(px - r*4, py); g.lineTo(px + r*4, py); g.moveTo(px, py - r*4); g.lineTo(px, py + r*4); g.stroke();
+      }
+    });
+    const v = g.createRadialGradient(W/2, H*.5, H*.25, W/2, H*.5, H*.95);
+    v.addColorStop(0, 'rgba(18,10,7,0)'); v.addColorStop(1, 'rgba(18,10,7,.75)');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+    if (!REDUCE && !document.hidden) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !REDUCE) { last = performance.now(); requestAnimationFrame(draw); } });
+})();
+
+/* ---------- Hero: cinematic chocolate pour, glossy pool, floating bar, falling toppings ---------- */
+(function(){
+  const c = document.getElementById('pour'); if (!c || !c.getContext) return;
+  const g = c.getContext('2d');
+  let W, H, d;
+  function size(){ d = Math.min(devicePixelRatio || 1, 2); const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W*d; c.height = H*d; g.setTransform(d,0,0,d,0,0); }
+  size(); addEventListener('resize', size);
+  const tops = [];
+  const kinds = ['almond','pista','berry','almond','flake','pista','berry'];
+  function spawn(){ tops.push({ x: W*(.18 + Math.random()*.64), y: -20, vy: 40 + Math.random()*50, rot: Math.random()*6, vr: (Math.random()-.5)*2, k: kinds[(Math.random()*kinds.length)|0], s: .8 + Math.random()*.6 }); }
+  let ripples = [], tAcc = 0, last = performance.now(), T = 0;
+  function poolY(x, t){ return H*.43 + Math.sin(x*.018 + t*1.1)*5 + Math.sin(x*.041 - t*1.7)*3 + Math.sin(x*.007 + t*.4)*6; }
+  function almond(s){ g.fillStyle='#B97842'; g.beginPath(); g.ellipse(0,0,9*s,5*s,0,0,7); g.fill(); g.fillStyle='rgba(255,220,170,.45)'; g.beginPath(); g.ellipse(-2*s,-1.5*s,4*s,1.6*s,-.2,0,7); g.fill(); }
+  function pista(s){ g.fillStyle='#86A34E'; g.beginPath(); g.ellipse(0,0,7*s,4.5*s,0,0,7); g.fill(); g.fillStyle='#B7C97A'; g.beginPath(); g.ellipse(-1*s,-1*s,3.5*s,2*s,0,0,7); g.fill(); g.fillStyle='rgba(150,60,80,.6)'; g.beginPath(); g.ellipse(4*s,0,2*s,3.6*s,0,0,7); g.fill(); }
+  function berry(s){ g.fillStyle='#C2455A'; g.beginPath(); g.moveTo(-6*s,-4*s); g.lineTo(6*s,-5*s); g.lineTo(5*s,5*s); g.lineTo(-5*s,4*s); g.closePath(); g.fill(); g.fillStyle='rgba(255,190,190,.5)'; g.fillRect(-3*s,-2*s,2*s,2*s); }
+  function flake(s){ g.fillStyle='#E7C27E'; g.beginPath(); g.moveTo(-5*s,-2*s); g.lineTo(4*s,-4*s); g.lineTo(6*s,2*s); g.lineTo(-3*s,4*s); g.closePath(); g.fill(); }
+  const draw1 = { almond, pista, berry, flake };
+  function bar(t){
+    const cx = W*.5 + Math.sin(t*.5)*8 + LOOK.x*14, cy = H*.2 + Math.sin(t*.8)*7 + LOOK.y*10;
+    const bw = Math.min(W*.56, 240), bh = bw*.46;
+    g.save(); g.translate(cx, cy); g.rotate(-.16 + Math.sin(t*.45)*.05);
+    g.fillStyle='rgba(0,0,0,.45)'; g.beginPath(); g.ellipse(6, bh*.62, bw*.48, 12, 0, 0, 7); g.fill();
+    const body = g.createLinearGradient(-bw/2, -bh/2, bw/2, bh/2);
+    body.addColorStop(0,'#5A3220'); body.addColorStop(.5,'#3A1F13'); body.addColorStop(1,'#26140C');
+    g.fillStyle = body; roundRect(-bw/2, -bh/2, bw, bh, 10); g.fill();
+    const cols = 4, rows = 2, pad = 9, cw = (bw - pad*2)/cols, ch = (bh - pad*2)/rows;
+    for (let i=0;i<cols;i++) for (let j=0;j<rows;j++){
+      const x = -bw/2 + pad + i*cw + 3, y = -bh/2 + pad + j*ch + 3, w = cw - 6, h = ch - 6;
+      const sq = g.createLinearGradient(x, y, x+w, y+h);
+      sq.addColorStop(0,'#6E3E27'); sq.addColorStop(.45,'#4A2817'); sq.addColorStop(1,'#2E180E');
+      g.fillStyle = sq; roundRect(x, y, w, h, 5); g.fill();
+      g.strokeStyle='rgba(255,210,160,.16)'; g.lineWidth=1; roundRect(x+.5, y+.5, w-1, h-1, 5); g.stroke();
+    }
+    const sweep = ((t*.35) % 2) - .5;
+    g.save(); roundRect(-bw/2, -bh/2, bw, bh, 10); g.clip();
+    const sw = g.createLinearGradient(-bw/2 + sweep*bw*1.6 - 60, 0, -bw/2 + sweep*bw*1.6 + 60, 0);
+    sw.addColorStop(0,'rgba(255,230,190,0)'); sw.addColorStop(.5,'rgba(255,230,190,.28)'); sw.addColorStop(1,'rgba(255,230,190,0)');
+    g.fillStyle = sw; g.fillRect(-bw/2, -bh/2, bw, bh); g.restore();
+    g.restore();
+  }
+  function roundRect(x, y, w, h, r){ g.beginPath(); g.moveTo(x+r, y); g.arcTo(x+w, y, x+w, y+h, r); g.arcTo(x+w, y+h, x, y+h, r); g.arcTo(x, y+h, x, y, r); g.arcTo(x, y, x+w, y, r); g.closePath(); }
+  function frame(now){
+    const dt = Math.min(50, now - last)/1000; last = now; if (!REDUCE) T += dt;
+    const bg = g.createRadialGradient(W*.5, H*.25, 10, W*.5, H*.35, H*.9);
+    bg.addColorStop(0,'#4A2A18'); bg.addColorStop(.45,'#24140D'); bg.addColorStop(1,'#0E0805');
+    g.fillStyle = bg; g.fillRect(0,0,W,H);
+    const beam = g.createLinearGradient(W*.15, 0, W*.85, H*.7);
+    beam.addColorStop(0,'rgba(243,215,155,.10)'); beam.addColorStop(.5,'rgba(243,215,155,0)');
+    g.fillStyle = beam; g.beginPath(); g.moveTo(W*.1,0); g.lineTo(W*.45,0); g.lineTo(W*.9,H*.75); g.lineTo(W*.55,H*.75); g.closePath(); g.fill();
+    const sx = W*.72 + Math.sin(T*1.3)*3, py0 = poolY(sx, T);
+    const st = g.createLinearGradient(sx-10, 0, sx+10, 0);
+    st.addColorStop(0,'#2A160C'); st.addColorStop(.35,'#7A4428'); st.addColorStop(.55,'#A9673E'); st.addColorStop(1,'#2A160C');
+    g.fillStyle = st; g.beginPath();
+    for (let y=0; y<=py0; y+=8){ const w = 7 + Math.sin(y*.05 - T*6)*1.3 + y/py0*3; g.lineTo(sx + w + Math.sin(y*.03 + T*3)*1.5, y); }
+    for (let y=py0; y>=0; y-=8){ const w = 7 + Math.sin(y*.05 - T*6)*1.3 + y/py0*3; g.lineTo(sx - w + Math.sin(y*.03 + T*3)*1.5, y); }
+    g.closePath(); g.fill();
+    if (!REDUCE){ tAcc += dt; if (tAcc > .9){ tAcc = 0; ripples.push({ x: sx, r: 4, a: .5 }); } }
+    bar(T);
+    for (let i = tops.length - 1; i >= 0; i--){
+      const p = tops[i]; if (!REDUCE){ p.y += p.vy*dt; p.rot += p.vr*dt; }
+      if (p.y > poolY(p.x, T) + 4){ ripples.push({ x: p.x, r: 3, a: .45 }); tops.splice(i,1); continue; }
+      g.save(); g.translate(p.x, p.y); g.rotate(p.rot); draw1[p.k](p.s); g.restore();
+    }
+    if (!REDUCE && Math.random() < dt*1.6 && tops.length < 10) spawn();
+    const pool = g.createLinearGradient(0, H*.38, 0, H);
+    pool.addColorStop(0,'#6B3B22'); pool.addColorStop(.25,'#4A2716'); pool.addColorStop(1,'#1A0D07');
+    g.fillStyle = pool; g.beginPath(); g.moveTo(0, H);
+    for (let x=0; x<=W; x+=6) g.lineTo(x, poolY(x, T)); g.lineTo(W, H); g.closePath(); g.fill();
+    g.save(); g.clip();
+    g.strokeStyle='rgba(255,215,170,.35)'; g.lineWidth=1.6; g.beginPath();
+    for (let x=0; x<=W; x+=6){ const y = poolY(x, T) + 3; x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+    const hl = g.createLinearGradient(0, 0, W, 0); const hx = (T*.08) % 1.4 - .2;
+    const cl = v => Math.min(1, Math.max(0, v));
+    hl.addColorStop(cl(hx - .1), 'rgba(255,225,180,0)'); hl.addColorStop(cl(hx), 'rgba(255,225,180,.22)'); hl.addColorStop(cl(hx + .1), 'rgba(255,225,180,0)');
+    g.fillStyle = hl; g.fillRect(0, H*.38, W, H*.14); g.restore();
+    ripples = ripples.filter(r => r.a > .02);
+    ripples.forEach(r => { if (!REDUCE){ r.r += dt*38; r.a -= dt*.32; } g.strokeStyle = `rgba(255,215,170,${r.a})`; g.lineWidth = 1.2; g.beginPath(); g.ellipse(r.x, poolY(r.x, T) + 6, r.r, r.r*.28, 0, 0, 7); g.stroke(); });
+    if (!REDUCE && !document.hidden) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !REDUCE) { last = performance.now(); requestAnimationFrame(frame); } });
+})();
+
+/* ---------- Collection: a small rendered chocolate for each card ---------- */
+(function(){
+  const looks = {
+    dark:   ['#3A1F13','#22110A','#5A3220'],
+    milk:   ['#8A5534','#5E3720','#B07650'],
+    white:  ['#EFE1C8','#D9C4A0','#FFF6E6'],
+    nuts:   ['#3F2215','#26140C','#61392A'],
+    truffle:['#4A2817','#2B160C','#6E3E27'],
+    box:    ['#3A1F13','#22110A','#5A3220']
+  };
+  document.querySelectorAll('.piece canvas').forEach((c, idx) => {
+    const g = c.getContext('2d'); let t = idx * 1.3, last = performance.now();
+    function size(){ const d = Math.min(devicePixelRatio || 1, 2), r = c.getBoundingClientRect(); c.width = r.width*d; c.height = r.height*d; g.setTransform(d,0,0,d,0,0); return r; }
+    let R = size(); addEventListener('resize', () => R = size());
+    const [mid, dark, hi] = looks[c.dataset.kind] || looks.dark;
+    function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+    function draw(now){
+      const dt = Math.min(50, now - last)/1000; last = now; if (!REDUCE) t += dt;
+      const W = R.width, H = R.height;
+      const bg = g.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#2A170E'); bg.addColorStop(1,'#140B07');
+      g.fillStyle = bg; g.fillRect(0,0,W,H);
+      const bob = Math.sin(t*1.2)*3, k = c.dataset.kind;
+      g.save(); g.translate(W/2, H/2 + bob);
+      g.fillStyle='rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(0, 30 - bob, 42, 6, 0, 0, 7); g.fill();
+      if (k === 'truffle'){
+        for (let i=-1;i<=1;i++){ const x = i*30, gr = g.createRadialGradient(x-6, -8, 2, x, 0, 18); gr.addColorStop(0, hi); gr.addColorStop(.6, mid); gr.addColorStop(1, dark); g.fillStyle = gr; g.beginPath(); g.arc(x, 2, 15, 0, 7); g.fill(); g.fillStyle='rgba(243,215,155,.8)'; g.fillRect(x-4, -14, 2, 2); g.fillRect(x+3, -11, 2, 2); }
+      } else if (k === 'box'){
+        const b = g.createLinearGradient(-44,-22,44,22); b.addColorStop(0,'#5A3220'); b.addColorStop(1,'#22110A');
+        g.fillStyle = b; rr(-44,-22,88,44,6); g.fill();
+        g.fillStyle = '#D9B26F'; g.fillRect(-4,-22,8,44); g.fillRect(-44,-4,88,8);
+        g.beginPath(); g.ellipse(-9,-6,9,6,-.5,0,7); g.ellipse(9,-6,9,6,.5,0,7); g.fill();
+      } else {
+        const bw = 92, bh = 44; const body = g.createLinearGradient(-bw/2,-bh/2,bw/2,bh/2); body.addColorStop(0, hi); body.addColorStop(.5, mid); body.addColorStop(1, dark);
+        g.rotate(-.12); g.fillStyle = body; rr(-bw/2,-bh/2,bw,bh,6); g.fill();
+        for (let i=0;i<3;i++) for (let j=0;j<2;j++){ g.strokeStyle = k === 'white' ? 'rgba(120,90,60,.25)' : 'rgba(255,210,160,.15)'; g.lineWidth=1; rr(-bw/2+6+i*28, -bh/2+5+j*18, 24, 15, 3); g.stroke(); }
+        if (k === 'nuts'){ [['#B97842',-28,-6],['#86A34E',-4,8],['#C2455A',14,-8],['#B97842',30,6],['#86A34E',22,-2]].forEach(([col,x,y]) => { g.fillStyle = col; g.beginPath(); g.ellipse(x,y,5,3.2,.4,0,7); g.fill(); }); }
+      }
+      g.restore();
+      const sw = ((t*.25) % 2 - .5) * W * 1.4;
+      const gl = g.createLinearGradient(sw-30,0,sw+30,0); gl.addColorStop(0,'rgba(255,230,190,0)'); gl.addColorStop(.5,'rgba(255,230,190,.12)'); gl.addColorStop(1,'rgba(255,230,190,0)');
+      g.fillStyle = gl; g.fillRect(0,0,W,H);
+      if (!REDUCE && !document.hidden) requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  });
+})();
+</script>
+</body>
+</html>
